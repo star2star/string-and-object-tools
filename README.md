@@ -67,4 +67,4 @@ npm run doc
 * 0.0.25 - fixed merge import
 * 0.0.26 - fixed merging arrays
 * 0.0.27 - update jsonata version to 1.8.7
-* Unreleased - update all dependencies (Babel 8, Mocha 12, jsonata 2.3.3, documentation 14, lodash 4.18.1, assert 2.1.0) and harden synchronous `objectHasOwnProperty` via `jsonata` AST validation
+* 0.1.0 - update all dependencies (Babel 8, Mocha 12, jsonata 2.3.3, documentation 14, lodash 4.18.1, assert 2.1.0) and harden synchronous `objectHasOwnProperty` via `jsonata` AST validation
