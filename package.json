@@ -1,5 +1,5 @@
 {
-  "name": "@star2star/string-and-object-tools",
+  "name": "string-and-object-tools",
   "version": "0.1.0",
   "description": "assorted utilites for working with strings and objects",
   "main": "lib/index.js",
@@ -20,7 +20,8 @@
   },
   "homepage": "https://github.com/star2star/string-and-object-tools#readme",
   "publishConfig": {
-    "registry": "https://npm.pkg.github.com"
+    "registry": "https://registry.npmjs.org",
+    "access": "public"
   },
   "devDependencies": {
     "@babel/cli": "8.1.8",

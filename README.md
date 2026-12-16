@@ -3,19 +3,19 @@
 ## Installation
 
 ```bash
-npm install @star2star/string-and-object-tools --save
+npm install string-and-object-tools --save
 ```
 
 ## Usage
 
 ```javascript
-const stringTools = require("@star2star/string-and-object-tools");
+const stringTools = require("string-and-object-tools");
 ```
 
 or with ES modules:
 
 ```javascript
-import stringTools from "@star2star/string-and-object-tools";
+import stringTools from "string-and-object-tools";
 ```
 
 ## Methods
