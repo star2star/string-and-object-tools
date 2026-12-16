@@ -9,21 +9,35 @@ npm install string-and-object-tools --save
 ## Usage
 
 ```javascript
-import stringTools from "string-and-object-tools";
+const stringTools = require("string-and-object-tools");
+```
 
-```
-If you see the following error when using the SDK:
- 
+or with ES modules:
+
 ```javascript
-ReferenceError: regeneratorRuntime is not defined
+import stringTools from "string-and-object-tools";
 ```
-You need to require or import babel polyfill it at the top of the entry point to your application.
-```javascript
-require("babel-polyfill");
-```
+
 ## Methods
 
+- `getVariableSelectData(label, sampleData, sampleDataName)` — flattens a JSON object into `{ label, value }` pairs.
+- `replaceVariableInput(incomingString, sampleData)` — replaces `+variable` tokens in a string using values from a JSON object.
+- `getContentEditableData(sampleData)` — flattens a JSON object into a key/value map for contentEditable components.
+- `getFlattenedObject(sampleData, name)` — flattens a JSON object into `{ name, type, defaultValue }` entries.
+- `buildTreeFromObject(sampleData, prefixName, label)` — builds a tree structure from a JSON object.
+- `objectHasOwnProperty(obj, dotNotation)` — synchronously checks whether a dot/bracket-notation path exists as an own property on `obj` using a validated `jsonata` AST.
+- `buildTreeFromApplication(appObj, version)` — builds a tree structure from an application definition object.
+
 [Please click here for our documentation pages.](https://star2star.github.io/string-and-object-tools/ "Star2Star Communications String and Object Tools Documentation")
+
+## Development
+
+```bash
+npm install
+npm test
+npm run build
+npm run doc
+```
 
 ## Changes
 * 0.0.1 - initial setup
@@ -53,3 +67,4 @@ require("babel-polyfill");
 * 0.0.25 - fixed merge import
 * 0.0.26 - fixed merging arrays
 * 0.0.27 - update jsonata version to 1.8.7
+* 0.1.0 - update all dependencies (Babel 8, Mocha 12, jsonata 2.3.3, documentation 14, lodash 4.18.1, assert 2.1.0) and harden synchronous `objectHasOwnProperty` via `jsonata` AST validation
