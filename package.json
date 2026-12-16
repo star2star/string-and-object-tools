@@ -1,5 +1,5 @@
 {
-  "name": "string-and-object-tools",
+  "name": "@star2star/string-and-object-tools",
   "version": "0.1.0",
   "description": "assorted utilites for working with strings and objects",
   "main": "lib/index.js",
@@ -19,6 +19,9 @@
     "url": "https://github.com/star2star/string-and-object-tools/issues"
   },
   "homepage": "https://github.com/star2star/string-and-object-tools#readme",
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
   "devDependencies": {
     "@babel/cli": "8.1.8",
     "@babel/core": "8.1.8",
