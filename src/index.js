@@ -326,15 +326,71 @@ const buildTreeFromObject = (sampleData, prefixName = "", label = "no label") =>
 
 /**
  *
- * @description This function takes determines if a string of dot notation matches the structure of a json object
+ * @description This function determines if a string of dot notation matches the structure of a json object
  * @param {*} obj - valid JSON object
  * @param {*} dotNotation - JSON object dot notation for the object structure to be checked against
  * @returns {boolean} - true if the object contains the property and matching structure
  */
+const isSafePathAst = (ast) => {
+  if (!ast || ast.type !== "path" || !Array.isArray(ast.steps) || ast.steps.length === 0) {
+    return false;
+  }
+
+  return ast.steps.every((step) => {
+    if (!step || step.type !== "name") {
+      return false;
+    }
+    if (step.predicate) {
+      return false;
+    }
+    if (step.stages) {
+      if (!Array.isArray(step.stages)) {
+        return false;
+      }
+      return step.stages.every(
+        (stage) =>
+          stage &&
+          stage.type === "filter" &&
+          stage.expr &&
+          stage.expr.type === "number" &&
+          Number.isInteger(stage.expr.value) &&
+          stage.expr.value >= 0
+      );
+    }
+    return true;
+  });
+};
+
+const evaluateSafePathAst = (ast, obj) => {
+  let current = obj;
+
+  for (const step of ast.steps) {
+    if (current === null || typeof current !== "object" || Array.isArray(current)) {
+      return false;
+    }
+    if (!Object.prototype.hasOwnProperty.call(current, step.value)) {
+      return false;
+    }
+    current = current[step.value];
+
+    if (step.stages) {
+      for (const stage of step.stages) {
+        const index = stage.expr.value;
+        if (!Array.isArray(current) || index >= current.length || !Object.prototype.hasOwnProperty.call(current, index)) {
+          return false;
+        }
+        current = current[index];
+      }
+    }
+  }
+
+  return true;
+};
+
 const objectHasOwnProperty = (obj, dotNotation) => {
   let theObj = obj;
   let theString = dotNotation;
-  //invalid stringified json breaks jsonata.evaluate()
+  //invalid stringified json breaks jsonata parsing
   try {
     if (obj === null || typeof obj !== "object" || typeof dotNotation !== "string") {
       console.warn("parameter type mismatch, expecting object and string got: ", typeof obj, typeof dotNotation);
@@ -347,19 +403,16 @@ const objectHasOwnProperty = (obj, dotNotation) => {
       };
       theString = `root${dotNotation}`;
     }
-    // console.log("theString: ", theString);
-    // console.log("theObj: ", theObj);
-    // console.log("results: ", jsonata(theString).evaluate(theObj));
-    if ((jsonata(theString).evaluate(theObj))) {
-      return true
-    };
-
-    return false;
-
+    const ast = jsonata(theString).ast();
+    if (!isSafePathAst(ast)) {
+      console.warn("objectHasOwnProperty query error: unsafe or non-path expression");
+      return false;
+    }
+    return evaluateSafePathAst(ast, theObj);
   } catch (error) {
     //swallow error but warn
-    console.warn("objectHasOwnProperty query error: ", error.hasOwnProperty("message") ? error.message : "unspecified");
-    return false
+    console.warn("objectHasOwnProperty query error: ", error && Object.prototype.hasOwnProperty.call(error, "message") ? error.message : "unspecified");
+    return false;
   }
 };
 

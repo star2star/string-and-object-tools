@@ -784,6 +784,25 @@ describe("String and Object Tools Index", function () {
     assert(tools.objectHasOwnProperty([{ "root": [{ "level1": "foo" }] }], "[0].root[0].level1") === true);
     assert(tools.objectHasOwnProperty(["a", "b", "c"], "[1]") === true);
     assert(tools.objectHasOwnProperty({ "a": 1, "b": 2 }, "b") === true);
+    assert(tools.objectHasOwnProperty({ "a": 0, "b": false }, "a") === true);
+    assert(tools.objectHasOwnProperty({ "a": 0, "b": false }, "b") === true);
+
+    done();
+  });
+
+  it("object has own property missing, prototype, and unsafe expressions", function (done) {
+    assert(tools.objectHasOwnProperty({ "root": { "level1": "foo" } }, "root.level2") === false);
+    assert(tools.objectHasOwnProperty({ "root": {} }, "root.level1") === false);
+    assert(tools.objectHasOwnProperty({ "root": null }, "root.level1") === false);
+    assert(tools.objectHasOwnProperty({ "a": 1 }, "b") === false);
+    assert(tools.objectHasOwnProperty(["a", "b", "c"], "[5]") === false);
+    assert(tools.objectHasOwnProperty({}, "toString") === false);
+    assert(tools.objectHasOwnProperty({}, "constructor") === false);
+    assert(tools.objectHasOwnProperty({}, "__proto__") === false);
+    assert(tools.objectHasOwnProperty({}, "") === false);
+    assert(tools.objectHasOwnProperty({}, "1 + 1") === false);
+    assert(tools.objectHasOwnProperty({}, '$eval("1")') === false);
+    assert(tools.objectHasOwnProperty({}, "[1..1000000]") === false);
 
     done();
   });
