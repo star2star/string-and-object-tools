@@ -4,7 +4,7 @@
   "description": "assorted utilites for working with strings and objects",
   "main": "lib/index.js",
   "scripts": {
-        "gitTag": "git tag \"$npm_package_name\"_\"$npm_package_version\" && git push origin \"$npm_package_name\"_\"$npm_package_version\"",
+        "gitTag": "git tag \"v$npm_package_version\" && git push origin \"v$npm_package_version\"",
     "build": "./node_modules/.bin/babel src --out-dir lib",
     "clean": "rm -rf node_modules/, rm -rf package-lock.json, rm -rf lib/; npm install --no-save",
     "doc": "documentation build src/index.js -f html -o . --config documentation.yml",
